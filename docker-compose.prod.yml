@@ -41,6 +41,12 @@ services:
       POSTGRES_DB: ${DB_DATABASE:-laravel}
       POSTGRES_USER: ${DB_USERNAME:-laravel}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
+    # Only on the host's 127.0.0.1, for an SSH tunnel:
+    #   ssh -L 5435:127.0.0.1:5435 <user>@<host>
+    # Keep the 127.0.0.1 prefix: without it Docker publishes the database on
+    # every interface. `app` doesn't use this port, it connects to db:5432.
+    ports:
+      - "127.0.0.1:5435:5432"
     volumes:
       - db_data_prod:/var/lib/postgresql/data
     healthcheck:
